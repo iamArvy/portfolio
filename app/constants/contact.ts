@@ -1,5 +1,3 @@
-import { Mail, MapPin, PhoneCall } from "lucide-vue-next";
-
 export const contact = [
   {
     url: "mailto:okeoluwaseyimarvellous@gmail.com",

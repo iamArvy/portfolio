@@ -16,6 +16,11 @@ export default defineNuxtConfig({
   css: ["~/assets/css/main.css", "~/assets/css/tailwind.css"],
   vite: {
     plugins: [tailwindcss()],
+    optimizeDeps: {
+      include: [
+        'class-variance-authority',
+      ]
+    }
   },
   shadcn: {
     prefix: "",
