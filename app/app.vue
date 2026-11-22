@@ -1,10 +1,13 @@
+<script setup lang="ts">
+import "vue-sonner/style.css";
+</script>
 <template>
-  <NuxtLoadingIndicator />
   <Transition name="page" mode="out-in">
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
   </Transition>
+  <Toaster />
 </template>
 
 <style>

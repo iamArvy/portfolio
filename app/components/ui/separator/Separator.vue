@@ -2,8 +2,8 @@
 import type { SeparatorProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import { reactiveOmit } from "@vueuse/core"
+import { cn } from "cn"
 import { Separator } from "reka-ui"
-import { cn } from "@/lib/utils"
 
 const props = withDefaults(defineProps<
   SeparatorProps & { class?: HTMLAttributes["class"] }
@@ -17,7 +17,7 @@ const delegatedProps = reactiveOmit(props, "class")
 
 <template>
   <Separator
-    data-slot="separator-root"
+    data-slot="separator"
     v-bind="delegatedProps"
     :class="
       cn(

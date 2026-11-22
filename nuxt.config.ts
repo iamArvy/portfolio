@@ -12,6 +12,8 @@ export default defineNuxtConfig({
     "@vueuse/motion/nuxt",
     "nuxt-gtag",
     "nuxt-studio",
+    "@nuxthub/core",
+    "nuxt-auth-utils",
   ],
   css: ["~/assets/css/main.css", "~/assets/css/tailwind.css"],
   vite: {
@@ -61,9 +63,9 @@ export default defineNuxtConfig({
     defaultLocale: "en",
     ogTitle: "Oluwaseyi Oke — Web Developer & Backend Engineer",
     ogDescription: "Building polished, fast, and resilient web platforms.",
-    ogImage: "/og-image.jpg",
+    ogImage: process.env.NUXT_SITE_URL + "/og-image.jpg",
     twitterCard: "summary_large_image",
-    twitterImage: "/og-image.jpg",
+    twitterImage: process.env.NUXT_SITE_URL + "/og-image.jpg",
     themeColor: "#0a1024",
     keywords:
       "Web Development, Software Engineer, Backend Engineer, Cloud Solutions Architect, Fullstack Developer, Portfolio",
@@ -72,4 +74,16 @@ export default defineNuxtConfig({
     enabled: process.env.NODE_ENV === "production",
     id: "G-PHDEFWH3MM",
   },
+   hub: {
+    db: {
+      dialect: 'sqlite',
+      driver: 'd1-http'
+    }
+  },
+  runtimeConfig: {
+    adminPassword: '',
+    session: {
+      maxAge: 60 * 60 * 8
+    }
+  }
 });

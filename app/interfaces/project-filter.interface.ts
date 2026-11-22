@@ -1,4 +1,6 @@
 export interface ProjectFilter {
-  role: string[],
-  stack: string[]
+  q?: string;
+  type?: string;
+  stack?: string;
+  page?: string;
 }
