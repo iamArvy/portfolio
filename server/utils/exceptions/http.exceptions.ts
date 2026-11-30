@@ -37,6 +37,22 @@ export class UnprocessableEntityException extends HttpException {
   }
 }
 
+/** 422 carrying per-field issues so forms can map them onto inputs. */
+export class ValidationException extends UnprocessableEntityException {
+  constructor(
+    message = 'Validation failed',
+    public readonly issues: { path: string; message: string }[] = []
+  ) {
+    super(message)
+  }
+}
+
+export class TooManyRequestsException extends HttpException {
+  constructor(message = 'Too Many Requests') {
+    super(message, 429, 'Too Many Requests')
+  }
+}
+
 export class InternalServerErrorException extends HttpException {
   constructor(message = 'Internal Server Error') {
     super(message, 500, 'Internal Server Error')

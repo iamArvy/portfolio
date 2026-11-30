@@ -15,6 +15,13 @@
       "when": 1795305156691,
       "tag": "0001_mixed_vivisector",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796050017161,
+      "tag": "0002_workable_dark_beast",
+      "breakpoints": true
     }
   ]
 }

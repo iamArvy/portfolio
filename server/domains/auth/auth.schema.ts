@@ -1,7 +1,3 @@
-import { z } from 'zod'
-
-export const loginSchema = z.object({
-  password: z.string().min(1, 'Password is required')
-})
-
-export type LoginInput = z.infer<typeof loginSchema>
+// Shared with the login form (app) — see shared/schemas/auth.ts
+export { loginSchema } from '~~/shared/schemas/auth'
+export type { LoginInput } from '~~/shared/schemas/auth'

@@ -1,14 +1,7 @@
-import { blogService } from "~~/server/domains/blog"
+import { blogService } from '~~/server/domains/blog/blog.service'
 
-export default defineEventHandler(async (event) => {
-
-  return await handleAuthenticatedApiRequest(event, async() => {
-    const id = getRouterParam(event, 'id')
-
-    if (!id) {
-      throw new BadRequestException('Post ID is required')
-    }
-
-    return await blogService.getById(id)
+export default defineEventHandler((event) =>
+  handleAuthenticatedApiRequest(event, async () => {
+    return await blogService.get(requireParam(event, 'id'))
   })
-})
+)

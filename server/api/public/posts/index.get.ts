@@ -1,7 +1,9 @@
-import { blogService } from "~~/server/domains/blog"
+import { blogService } from '~~/server/domains/blog/blog.service'
+import { publicPostQuerySchema } from '~~/shared/schemas'
 
-export default defineEventHandler(async (event) => {
-   return handleApiRequest(async () => {  
-      return await blogService.list()
-    })
-})
+export default defineEventHandler((event) =>
+  handleApiRequest(async () => {
+    setPublicCache(event)
+    return await blogService.listPublic(parseQuery(event, publicPostQuerySchema))
+  })
+)

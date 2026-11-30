@@ -1,8 +1,40 @@
 import type { H3Event } from 'h3'
-import { createError } from 'h3'
-import { HttpException } from '~~/server/utils/exceptions'
+import { createError, isError } from 'h3'
+import { ZodError } from 'zod'
+import { HttpException, ValidationException } from '~~/server/utils/exceptions'
+
+function zodIssues(error: ZodError) {
+  return error.issues.map((issue) => ({
+    path: issue.path.join('.'),
+    message: issue.message
+  }))
+}
 
 export function handleApiError(error: unknown): never {
+  // Already an H3 error (createError, readBody failures, requireUserSession...)
+  if (isError(error)) {
+    throw error
+  }
+
+  if (error instanceof ValidationException) {
+    throw createError({
+      statusCode: error.statusCode,
+      statusMessage: error.error,
+      message: error.message,
+      data: { issues: error.issues }
+    })
+  }
+
+  // Direct `schema.parse()` calls in handlers
+  if (error instanceof ZodError) {
+    throw createError({
+      statusCode: 422,
+      statusMessage: 'Unprocessable Entity',
+      message: 'Validation failed',
+      data: { issues: zodIssues(error) }
+    })
+  }
+
   if (error instanceof HttpException) {
     throw createError({
       statusCode: error.statusCode,

@@ -1,10 +1,9 @@
-import { projectService } from "~~/server/domains/project"
-import { handleApiError } from "~~/server/utils/error-handler.util"
+import { projectService } from '~~/server/domains/project/services/project.service'
+import { publicProjectQuerySchema } from '~~/shared/schemas'
 
-export default defineEventHandler(async () => {
-  try {
-    return await projectService.list()
-  } catch (error) {
-    handleApiError(error)
-  }
-})
+export default defineEventHandler((event) =>
+  handleApiRequest(async () => {
+    setPublicCache(event)
+    return await projectService.listPublic(parseQuery(event, publicProjectQuerySchema))
+  })
+)

@@ -1,11 +1,10 @@
-import { blogService, createPostSchema } from "~~/server/domains/blog"
+import { blogService } from '~~/server/domains/blog/blog.service'
+import { postCreateSchema } from '~~/shared/schemas'
 
-export default defineEventHandler(async (event) => {
-  return handleAuthenticatedApiRequest(event, async () => {
-    const body = await readBody(event)
-
-    const data = createPostSchema.parse(body)
-
-    return await blogService.create(data)
+export default defineEventHandler((event) =>
+  handleAuthenticatedApiRequest(event, async () => {
+    const post = await blogService.create(await parseBody(event, postCreateSchema))
+    setResponseStatus(event, 201)
+    return post
   })
-})
+)

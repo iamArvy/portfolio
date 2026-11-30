@@ -1,7 +1,8 @@
-import { projectService } from "~~/server/domains/project"
+import { projectService } from '~~/server/domains/project/services/project.service'
+import { projectListQuerySchema } from '~~/shared/schemas'
 
-export default defineEventHandler(async (event) => {
-  return await handleAuthenticatedApiRequest(event, async () => {
-    return await projectService.list()
+export default defineEventHandler((event) =>
+  handleAuthenticatedApiRequest(event, async () => {
+    return await projectService.list(parseQuery(event, projectListQuerySchema))
   })
-})
+)

@@ -5,7 +5,7 @@ import { seedFromContent } from '~~/server/db/seed/content'
  * Existing rows (matched by slug) are never overwritten.
  */
 export default defineEventHandler(async (event) => {
-  return await handleAuthenticatedApiRequest(event, async () => {
+  return await handleApiRequest(async () => {
     return await seedFromContent(event)
   })
 })

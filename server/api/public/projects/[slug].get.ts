@@ -1,13 +1,8 @@
-import { projectService } from "~~/server/domains/project"
-import { BadRequestException } from "~~/server/utils/exceptions"
+import { projectService } from '~~/server/domains/project/services/project.service'
 
-export default defineEventHandler(async (event) => {
-  return handleApiRequest(async () => {
-    const slug = getRouterParam(event, 'slug')
-    if (!slug) {
-      throw new BadRequestException('Project slug is required')
-    }
-
-    return await projectService.getBySlug(slug)
+export default defineEventHandler((event) =>
+  handleApiRequest(async () => {
+    setPublicCache(event)
+    return await projectService.getPublicBySlug(requireParam(event, 'slug'))
   })
-})
+)

@@ -1,13 +1,8 @@
-import { blogService } from "~~/server/domains/blog"
+import { blogService } from '~~/server/domains/blog/blog.service'
 
-export default defineEventHandler(async (event) => {
-  return handleApiRequest(async () => {  
-    const slug = getRouterParam(event, 'slug')
-
-    if (!slug) {
-      throw new BadRequestException('Post slug is required')
-    }
-
-    return await blogService.getBySlug(slug)
+export default defineEventHandler((event) =>
+  handleApiRequest(async () => {
+    setPublicCache(event)
+    return await blogService.getPublicBySlug(requireParam(event, 'slug'))
   })
-})
+)
