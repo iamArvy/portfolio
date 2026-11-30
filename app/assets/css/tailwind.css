@@ -44,12 +44,49 @@
   --color-glass: var(--glass);
   --color-glass-border: var(--glass-border);
 
+  /* Console additions */
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-heat-0: var(--heat-0);
+  --color-heat-1: var(--heat-1);
+  --color-heat-2: var(--heat-2);
+  --color-heat-3: var(--heat-3);
+  --color-heat-4: var(--heat-4);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Enables shadow-glow / shadow-card / shadow-elevated utilities
+     (previously only defined as plain :root variables) */
+  --shadow-glow: 0 0 60px -10px oklch(0.78 0.13 80 / 30%);
+  --shadow-card: 0 20px 60px -20px oklch(0 0 0 / 50%);
+  --shadow-elevated: 0 30px 80px -20px oklch(0 0 0 / 60%), 0 0 40px -10px oklch(0.78 0.13 80 / 15%);
+
   --animate-fade-in: fade-in 0.6s ease-out;
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   --animate-scale-in: scale-in 0.5s ease-out;
   --animate-shimmer: shimmer 8s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-glow: glow 3s ease-in-out infinite;
+
+  /* Console additions (namespaced where a name already exists) */
+  --animate-console-fade-up: console-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+  --animate-skeleton: skeleton-shimmer 1.6s linear infinite;
+  --animate-blink: blink 1s steps(2, start) infinite;
 }
 
 :root {
@@ -90,6 +127,35 @@
   --glass: oklch(1 0 0 / 4%);
   --glass-border: oklch(1 0 0 / 10%);
 
+  /* Console surfaces & status colours */
+  --surface: oklch(0.155 0.043 265);
+  --surface-raised: oklch(0.19 0.045 265);
+  --success: oklch(0.74 0.16 155);
+  --warning: oklch(0.8 0.15 75);
+  --info: oklch(0.72 0.12 235);
+
+  --chart-1: oklch(0.78 0.13 80);
+  --chart-2: oklch(0.72 0.12 235);
+  --chart-3: oklch(0.74 0.16 155);
+  --chart-4: oklch(0.85 0.09 85);
+  --chart-5: oklch(0.6 0.08 265);
+
+  --heat-0: oklch(1 0 0 / 5%);
+  --heat-1: oklch(0.78 0.13 80 / 25%);
+  --heat-2: oklch(0.78 0.13 80 / 45%);
+  --heat-3: oklch(0.78 0.13 80 / 70%);
+  --heat-4: oklch(0.78 0.13 80);
+
+  /* Sidebar (shadcn sidebar expects these) */
+  --sidebar: oklch(0.145 0.043 265);
+  --sidebar-foreground: oklch(0.9 0.01 250);
+  --sidebar-primary: oklch(0.78 0.13 80);
+  --sidebar-primary-foreground: oklch(0.16 0.04 265);
+  --sidebar-accent: oklch(1 0 0 / 5%);
+  --sidebar-accent-foreground: oklch(0.98 0.005 250);
+  --sidebar-border: oklch(1 0 0 / 7%);
+  --sidebar-ring: oklch(0.78 0.13 80);
+
   /* Gradients */
   --gradient-hero: radial-gradient(ellipse at top, oklch(0.22 0.06 265) 0%, oklch(0.129 0.042 264.695) 60%);
   --gradient-card: linear-gradient(135deg, oklch(1 0 0 / 6%) 0%, oklch(1 0 0 / 2%) 100%);
@@ -107,6 +173,25 @@
   --foreground: oklch(0.96 0.005 250);
 }
 
+/*
+ * Console overrides. The console layout sets <html data-console> so that
+ * teleported content (dialogs, dropdowns, popovers) is covered too.
+ * The public site keeps its gold --accent and 1rem radius.
+ */
+:root[data-console] {
+  --accent: oklch(0.24 0.045 265);
+  --accent-foreground: oklch(0.98 0.005 250);
+  --radius: 0.75rem;
+}
+:root[data-console] ::-webkit-scrollbar { width: 10px; height: 10px; }
+:root[data-console] ::-webkit-scrollbar-thumb {
+  background: oklch(1 0 0 / 8%);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+:root[data-console] ::-webkit-scrollbar-track { background: transparent; }
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -114,6 +199,7 @@
 
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   body {
@@ -287,4 +373,90 @@
   border-radius: 0.75rem;
   margin: 1.5rem 0;
   border: 1px solid var(--glass-border);
+}
+
+/* ------------------------------------------------------------------ */
+/* Console additions                                                   */
+/* ------------------------------------------------------------------ */
+
+@utility bg-gold-gradient {
+  background: var(--gradient-gold);
+}
+
+@utility bg-hero {
+  background: var(--gradient-hero);
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@utility panel {
+  background: var(--gradient-card), var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+}
+
+@utility panel-hover {
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  &:hover {
+    border-color: oklch(0.78 0.13 80 / 25%);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, oklch(1 0 0 / 4%), oklch(1 0 0 / 9%), oklch(1 0 0 / 4%));
+  background-size: 200% 100%;
+  animation: var(--animate-skeleton);
+  border-radius: var(--radius-md);
+}
+
+@layer components {
+  .prose-arvy {
+    color: oklch(0.85 0.015 250);
+    line-height: 1.75;
+    font-size: 0.95rem;
+  }
+  .prose-arvy > * + * { margin-top: 1em; }
+  .prose-arvy h1 { font-size: 1.9rem; font-weight: 600; color: var(--foreground); margin-top: 1.4em; line-height: 1.2; }
+  .prose-arvy h2 { font-size: 1.45rem; font-weight: 600; color: var(--foreground); margin-top: 1.6em; line-height: 1.3; }
+  .prose-arvy h3 { font-size: 1.15rem; font-weight: 600; color: var(--foreground); margin-top: 1.4em; }
+  .prose-arvy a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-arvy strong { color: var(--foreground); font-weight: 700; }
+  .prose-arvy ul { list-style: disc; padding-left: 1.4em; }
+  .prose-arvy ol { list-style: decimal; padding-left: 1.4em; }
+  .prose-arvy li + li { margin-top: 0.35em; }
+  .prose-arvy li::marker { color: var(--gold); }
+  .prose-arvy blockquote { border-left: 2px solid var(--gold); padding-left: 1em; color: var(--muted-foreground); font-style: italic; }
+  .prose-arvy code { font-family: var(--font-mono); font-size: 0.85em; background: oklch(1 0 0 / 6%); padding: 0.15em 0.4em; border-radius: 6px; color: var(--gold-soft); }
+  .prose-arvy pre { background: oklch(0.1 0.03 265); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1em 1.2em; overflow-x: auto; }
+  .prose-arvy pre code { background: transparent; padding: 0; color: oklch(0.88 0.02 250); }
+  .prose-arvy hr { border-color: var(--border); margin: 2em 0; }
+  .prose-arvy img { border-radius: var(--radius-lg); border: 1px solid var(--border); }
+  .prose-arvy table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+  .prose-arvy th, .prose-arvy td { border: 1px solid var(--border); padding: 0.5em 0.75em; text-align: left; }
+}
+
+@keyframes console-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 45%, transparent); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+
+@keyframes skeleton-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes blink {
+  to { visibility: hidden; }
 }

@@ -21,6 +21,11 @@ export default defineNuxtConfig({
     optimizeDeps: {
       include: [
         'class-variance-authority',
+        'date-fns',
+        'vue-draggable-plus',
+        'vue-codemirror',
+        '@codemirror/lang-markdown',
+        '@codemirror/theme-one-dark',
       ]
     }
   },
@@ -74,16 +79,37 @@ export default defineNuxtConfig({
     enabled: process.env.NODE_ENV === "production",
     id: "G-PHDEFWH3MM",
   },
-   hub: {
+  hub: {
     db: {
       dialect: 'sqlite',
       driver: 'd1-http'
-    }
+    },
+    // Dev: local filesystem (.data/blob). Production: see $production below.
+    blob: true,
+  },
+  $production: {
+    hub: {
+      blob: {
+        // Explicit S3 driver pointed at Cloudflare R2 (S3_* env vars).
+        // Without this, NuxtHub auto-selects Vercel Blob on Vercel.
+        driver: 's3',
+      },
+    },
+  },
+  routeRules: {
+    '/console/**': { robots: false },
+  },
+  sitemap: {
+    exclude: ['/console/**'],
   },
   runtimeConfig: {
     adminPassword: '',
     session: {
-      maxAge: 60 * 60 * 8
+      maxAge: 60 * 60 * 12
+    },
+    loginRateLimit: {
+      maxAttempts: 5,
+      windowMinutes: 15,
     },
   }
 });
