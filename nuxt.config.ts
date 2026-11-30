@@ -84,6 +84,6 @@ export default defineNuxtConfig({
     adminPassword: '',
     session: {
       maxAge: 60 * 60 * 8
-    }
+    },
   }
 });

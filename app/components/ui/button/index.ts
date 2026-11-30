@@ -19,6 +19,9 @@ export const buttonVariants = cva(
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",
+        gold: "bg-gold-gradient text-primary-foreground font-semibold shadow-glow hover:brightness-105 active:brightness-95",
+        glass: "glass text-foreground hover:border-gold/30 hover:bg-glass",
+        subtle: "bg-glass text-muted-foreground border border-transparent hover:text-foreground hover:border-border",
       },
       size: {
         "default": "h-9 px-4 py-2 has-[>svg]:px-3",

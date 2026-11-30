@@ -4,6 +4,7 @@ import { BadRequestException, InternalServerErrorException, NotFoundException } 
 import { CreateProjectDto } from '../schemas';
 import { generateSlug } from '~~/server/utils/slug.util';
 import { stackToolRepository } from '../../stack';
+import { db } from 'hub:db';
 
 
 class ProjectService {
