@@ -21,7 +21,6 @@ export default defineNuxtConfig({
     optimizeDeps: {
       include: [
         'class-variance-authority',
-        'date-fns',
         'vue-draggable-plus',
         'vue-codemirror',
         '@codemirror/lang-markdown',

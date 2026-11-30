@@ -3,7 +3,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
   if (!loggedIn.value) {
     return navigateTo({
-      path: '/login',
+      path: '/console/login',
       query: {
         redirect: to.fullPath,
       },

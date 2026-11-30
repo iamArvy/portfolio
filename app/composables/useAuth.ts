@@ -5,7 +5,7 @@ export function useAuth() {
     await clear()
 
     await navigateTo({
-      path: '/login',
+      path: '/console/login',
     })
   } catch (error) {
     console.error('Logout failed:', error)

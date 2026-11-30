@@ -5,7 +5,7 @@ export const CONSOLE_NAV_GROUPS: { label: string; items: NavItem[] }[] = [
     label: "Command",
     items: [
       {
-        to: "/overview",
+        to: "/console/overview",
         label: "Overview",
         icon: "lucide:layout-dashboard",
         keywords: "dashboard home",
@@ -16,25 +16,25 @@ export const CONSOLE_NAV_GROUPS: { label: string; items: NavItem[] }[] = [
     label: "Content",
     items: [
       {
-        to: "/projects",
+        to: "/console/projects",
         label: "Projects",
         icon: "lucide:folder-kanban",
         keywords: "work case study",
       },
       {
-        to: "/blog",
+        to: "/console/blog",
         label: "Blog",
         icon: "lucide:book-open-text",
         keywords: "articles posts writing",
       },
       {
-        to: "/technologies",
+        to: "/console/technologies",
         label: "Tech stack",
         icon: "lucide:layers",
         keywords: "toolkit technologies",
       },
       {
-        to: "/media",
+        to: "/console/media",
         label: "Media library",
         icon: "lucide:image",
         keywords: "images uploads files",
@@ -45,13 +45,13 @@ export const CONSOLE_NAV_GROUPS: { label: string; items: NavItem[] }[] = [
     label: "Website",
     items: [
       {
-        to: "/website",
+        to: "/console/website",
         label: "Site settings",
         icon: "lucide:globe",
         keywords: "profile homepage contact seo footer availability",
       },
       {
-        to: "/calendar",
+        to: "/console/calendar",
         label: "Content calendar",
         icon: "lucide:calendar-days",
         keywords: "schedule planning",
@@ -62,13 +62,13 @@ export const CONSOLE_NAV_GROUPS: { label: string; items: NavItem[] }[] = [
     label: "Insights",
     items: [
       {
-        to: "/analytics",
+        to: "/console/analytics",
         label: "Analytics",
         icon: "lucide:chart-no-axes-combined",
         keywords: "visitors traffic",
       },
       {
-        to: "/activity",
+        to: "/console/activity",
         label: "Activity",
         icon: "lucide:activity",
         keywords: "history heatmap log",
@@ -79,13 +79,7 @@ export const CONSOLE_NAV_GROUPS: { label: string; items: NavItem[] }[] = [
     label: "Developer",
     items: [
       {
-        to: "/deployments",
-        label: "Deployments",
-        icon: "lucide:rocket",
-        keywords: "vercel builds",
-      },
-      {
-        to: "/github",
+        to: "/console/github",
         label: "GitHub",
         icon: "lucide:github",
         keywords: "repos commits",
@@ -96,13 +90,13 @@ export const CONSOLE_NAV_GROUPS: { label: string; items: NavItem[] }[] = [
     label: "Workspace",
     items: [
       {
-        to: "/ideas",
+        to: "/console/ideas",
         label: "Idea vault",
         icon: "lucide:lightbulb",
         keywords: "notes ideas",
       },
       {
-        to: "/settings",
+        to: "/console/settings",
         label: "Settings",
         icon: "lucide:settings",
         keywords: "password account preferences",
