@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// import { PORTFOLIO_URL } from '@/lib/portfolio'
 import { useSidebar } from '../ui/sidebar'
 import { CONSOLE_NAV_GROUPS } from '~/constants/console/nav'
 
@@ -12,12 +11,7 @@ const collapsed = computed(
   () => state.value === 'collapsed' && !isMobile.value,
 )
 
-const isActive = (path: string) => {
-  return (
-    route.path === path ||
-    route.path.startsWith(`${path}/`)
-  )
-}
+const isActive = (path: string) => isNavActive(route.path, path)
 
 const closeMobileSidebar = () => {
   setOpenMobile(false)
@@ -33,9 +27,9 @@ const handleLogout = async () => {
   <Sidebar collapsible="icon" class="border-sidebar-border">
     <!-- Header -->
     <SidebarHeader class="px-3 py-4">
-      <NuxtLink to="/overview" @click="closeMobileSidebar"
+      <NuxtLink to="/console/overview" @click="closeMobileSidebar"
         class="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <CommandLogo :collapsed="collapsed" />
+        <ConsoleLogo :collapsed="collapsed" />
       </NuxtLink>
     </SidebarHeader>
 
@@ -53,7 +47,7 @@ const handleLogout = async () => {
                 class="relative data-[active=true]:text-foreground data-[active=true]:before:absolute data-[active=true]:before:left-0 data-[active=true]:before:top-1/2 data-[active=true]:before:h-4 data-[active=true]:before:w-0.5 data-[active=true]:before:-translate-y-1/2 data-[active=true]:before:rounded-full data-[active=true]:before:bg-gold"
                 as-child>
                 <NuxtLink :to="item.to" @click="closeMobileSidebar">
-                  <component :is="item.icon" :class="isActive(item.to) ? 'text-gold' : ''" />
+                  <Icon :name="item.icon" :class="isActive(item.to) ? 'text-gold' : ''" />
 
                   <span>{{ item.label }}</span>
                 </NuxtLink>
@@ -68,12 +62,12 @@ const handleLogout = async () => {
     <SidebarFooter class="pb-3">
       <SidebarMenu>
         <SidebarMenuItem>
-          <!-- <SidebarMenuButton as-child tooltip="Open live portfolio">
-            <a :href="PORTFOLIO_URL" target="_blank" rel="noopener noreferrer">
+          <SidebarMenuButton as-child tooltip="Open live website">
+            <NuxtLink to="/" target="_blank" rel="noopener noreferrer">
               <Icon name="lucide:external-link" />
-              <span>Live portfolio</span>
-            </a>
-          </SidebarMenuButton> -->
+              <span>Live website</span>
+            </NuxtLink>
+          </SidebarMenuButton>
         </SidebarMenuItem>
 
         <SidebarMenuItem>
@@ -94,7 +88,7 @@ const handleLogout = async () => {
               </span>
             </span>
 
-            <LogOut class="text-muted-foreground" />
+            <Icon name="lucide:log-out" class="text-muted-foreground" />
           </SidebarMenuButton>
         </SidebarMenuItem>
       </SidebarMenu>

@@ -1,8 +1,10 @@
 import { computed, ref, shallowRef } from 'vue'
 
 interface MutationOptions<TVars, TResult> {
-  /** Key prefixes to refresh afterwards (see CONSOLE_KEYS). Stats/activity/versions/notifications are always refreshed. */
+  /** Key prefixes to refresh afterwards (see CONSOLE_KEYS). */
   invalidate?: string[]
+  /** Also refresh stats/activity/versions/notifications (default true; turn off for preference-like writes). */
+  sideEffects?: boolean
   success?: string | ((result: TResult, vars: TVars) => string | null)
   /** Toast title on failure (the API's message is the description). */
   error?: string
@@ -37,7 +39,10 @@ export function useConsoleMutation<TVars = void, TResult = unknown>(
     try {
       const result = await fn(vars)
 
-      await invalidate([...(options.invalidate ?? []), ...CONSOLE_SIDE_EFFECT_KEYS])
+      await invalidate([
+        ...(options.invalidate ?? []),
+        ...(options.sideEffects === false ? [] : CONSOLE_SIDE_EFFECT_KEYS),
+      ])
 
       const message = typeof options.success === 'function' ? options.success(result, vars) : options.success
       if (message && !options.silent) toast.success(message)

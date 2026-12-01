@@ -1,17 +1,16 @@
 <script setup lang="ts">
 import { ALL_CONSOLE_NAV } from '~/constants/console/nav'
 
-// import { PORTFOLIO_URL } from '@/lib/portfolio'
-
 const route = useRoute()
 const { open: openPalette } = useCommandPalette()
 const { logout } = useAuth()
 
+// /console/projects/123 -> Console > Projects > Editor
 const crumbs = computed(() => {
   const parts = route.path.split('/').filter(Boolean)
 
   const first = ALL_CONSOLE_NAV.find(
-    (item) => item.to === `/${parts[0] ?? ''}`,
+    (item) => item.to === `/console/${parts[1] ?? ''}`,
   )
 
   const breadcrumbs: {
@@ -20,20 +19,20 @@ const crumbs = computed(() => {
   }[] = [
       {
         label: 'Console',
-        to: '/overview',
+        to: '/console/overview',
       },
     ]
 
   if (first) {
     breadcrumbs.push({
       label: first.label,
-      to: parts.length > 1 ? first.to : null,
+      to: parts.length > 2 ? first.to : null,
     })
   }
 
-  if (parts[1]) {
+  if (parts[2]) {
     breadcrumbs.push({
-      label: parts[1] === 'new' ? 'New' : 'Editor',
+      label: parts[2] === 'new' ? 'New' : 'Editor',
       to: null,
     })
   }
@@ -50,7 +49,7 @@ const crumbs = computed(() => {
     <!-- Breadcrumbs -->
     <nav aria-label="Breadcrumb" class="hidden min-w-0 items-center gap-1 text-sm md:flex">
       <span v-for="(crumb, index) in crumbs" :key="index" class="flex min-w-0 items-center gap-1">
-        <ChevronRight v-if="index > 0" class="size-3.5 text-muted-foreground/50" />
+        <Icon v-if="index > 0" name="lucide:chevron-right" class="size-3.5 text-muted-foreground/50" />
 
         <NuxtLink v-if="crumb.to" :to="crumb.to"
           class="truncate text-muted-foreground transition-colors hover:text-foreground">
@@ -67,7 +66,7 @@ const crumbs = computed(() => {
       <!-- Command Palette Trigger -->
       <button type="button" @click="openPalette"
         class="flex h-8 items-center gap-2 rounded-lg border border-border bg-glass px-2.5 text-sm text-muted-foreground transition-colors hover:border-gold/30 hover:text-foreground md:w-64">
-        <Search class="size-4" />
+        <Icon name="lucide:search" class="size-4" />
 
         <span class="hidden flex-1 text-left md:inline">
           Search or run a command
@@ -112,18 +111,18 @@ const crumbs = computed(() => {
           <DropdownMenuSeparator />
 
           <DropdownMenuItem as-child>
-            <NuxtLink to="/settings">
-              <Settings />
+            <NuxtLink to="/console/settings">
+              <Icon name="lucide:settings" />
               Settings
             </NuxtLink>
           </DropdownMenuItem>
 
-          <!-- <DropdownMenuItem as-child>
-            <a :href="PORTFOLIO_URL" target="_blank" rel="noopener noreferrer">
-              <ExternalLink />
-              Live portfolio
-            </a>
-          </DropdownMenuItem> -->
+          <DropdownMenuItem as-child>
+            <NuxtLink to="/" target="_blank" rel="noopener noreferrer">
+              <Icon name="lucide:external-link" />
+              Live website
+            </NuxtLink>
+          </DropdownMenuItem>
 
           <DropdownMenuSeparator />
 
