@@ -1,7 +1,5 @@
 <script setup lang="ts">
-const { data: featuredPosts } = await useAsyncData("featured-posts", () =>
-  queryCollection("blogs").order("date", "DESC").limit(4).all(),
-);
+const { data: featuredPosts } = await usePublicPosts({ limit: 4 });
 </script>
 <template>
   <section class="container-px mx-auto max-w-7xl py-32">

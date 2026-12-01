@@ -3,21 +3,18 @@ import placeholder from "@/assets/images/placeholder.png";
 
 const route = useRoute();
 
-const { data: project } = await useAsyncData(
-  `project-${route.params.slug}`,
-  () => {
-    return queryCollection("projects")
-      .where("slug", "=", route.params.slug)
-      .first();
-  },
-);
+const { data: project } = await usePublicProject(() => route.params.slug as string);
 if (!project.value) {
   throw createError({ statusCode: 404, statusMessage: "Project not found" });
 }
 
-const { cover, description } = project.value;
+const { cover } = project.value;
+const title = project.value.seoTitle || project.value.title;
+const description = project.value.seoDescription || project.value.description;
 
 useSeoMeta({
+  title,
+  ogTitle: title,
   description,
   ogDescription: description,
   ogImage: cover,
@@ -108,7 +105,7 @@ const lbIndex = ref<number | null>(null);
       >
         <!-- CONTENT -->
         <div class="prose-portfolio">
-          <ContentRenderer :value="project" />
+          <MDC :value="project.content" tag="div" />
           <!-- <h2>The problem</h2>
         <p>{{ project.problem }}</p> -->
 

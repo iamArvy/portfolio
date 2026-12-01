@@ -1,11 +1,7 @@
 <script setup lang="ts">
 import placeholder from "@/assets/images/placeholder.png";
 
-const { data } = await useAsyncData("featured-projects", () =>
-  queryCollection("projects").order("rating", "DESC").limit(3).all(),
-);
-
-const featuredProjects = computed(() => data.value ?? [])
+const featuredProjects = await usePublicFeaturedProjects(3)
 const activeProjectIndex = ref<number>(0);
 const activeProject = computed(() => featuredProjects.value[activeProjectIndex.value])
 

@@ -1,5 +1,15 @@
 <script setup lang="ts">
-import { contact } from "~/constants";
+const { data: settings } = await usePublicSettings();
+
+const contact = computed(() =>
+  (settings.value?.contact.links ?? []).map((link) => ({
+    label: link.label,
+    url: link.url,
+    value: link.value,
+    desc: link.description,
+    icon: link.icon,
+  })),
+);
 
 const getMotion = (i: number) => ({
   initial: { opacity: 0, y: 20 },

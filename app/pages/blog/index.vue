@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 
-const { data: posts } = await useAsyncData("posts", () =>
-  queryCollection("blogs").order("date", "DESC").all(),
-);
+const { data: posts } = await usePublicPosts();
 
 const allTags = computed(() => {
   if (!posts.value) return [];

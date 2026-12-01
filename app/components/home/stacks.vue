@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { stack } from "~/constants";
+const { data: stack } = await usePublicToolkit();
 </script>
 <template>
   <section class="container-px mx-auto max-w-7xl py-32">

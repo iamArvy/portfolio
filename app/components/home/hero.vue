@@ -1,7 +1,22 @@
 <script setup lang="ts">
 import heroBg from "@/assets/images/hero-bg.jpg";
 import portrait from "@/assets/images/myimg.jpeg";
-import { profile } from "~/constants";
+import { profile as fallback } from "~/constants";
+
+const { data: settings } = usePublicSettings();
+
+const profile = computed(() => ({
+  name: settings.value?.profile.fullName || fallback.name,
+  role: settings.value?.profile.title || fallback.role,
+  bio: settings.value?.profile.bio || fallback.bio,
+  resume: settings.value?.profile.resumeUrl || fallback.resume,
+}));
+
+// The bundled portrait is used until a different photo is chosen in the console
+const photo = computed(() => {
+  const url = settings.value?.profile.photoUrl;
+  return url && url !== "/images/myimg.jpeg" ? url : portrait;
+});
 </script>
 <template>
   <section class="relative -mt-24 flex min-h-screen items-center pt-24">
@@ -162,7 +177,7 @@ import { profile } from "~/constants";
               class="relative aspect-square overflow-hidden rounded-full glass-strong shadow-elevated ring-1 ring-gold/20"
             >
               <NuxtImg
-                :src="portrait"
+                :src="photo"
                 :alt="`${profile.name} — ${profile.role}`"
                 width="1024"
                 height="1024"

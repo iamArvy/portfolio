@@ -1,5 +1,33 @@
 <script setup lang="ts">
-import { contact, profile } from "~/constants";
+const { data: settings } = await usePublicSettings();
+
+const contact = computed(() =>
+  (settings.value?.contact.links ?? []).map((link) => ({
+    label: link.label,
+    url: link.url,
+    value: link.value,
+    desc: link.description,
+    icon: link.icon,
+  })),
+);
+
+const email = computed(() => settings.value?.contact.email ?? "");
+const heading = computed(
+  () => settings.value?.contact.heading || "Let's build something worth shipping",
+);
+const intro = computed(
+  () =>
+    settings.value?.contact.description ||
+    "The fastest path to me is email — but I'm equally reachable via the channels below. I read everything.",
+);
+const availability = computed(() => ({
+  headline: settings.value?.availability.headline || "Open to select engineering work",
+  message:
+    settings.value?.availability.message ||
+    "I take on a small number of engagements each quarter — usually involving backend systems, API design, or full-stack product work where craft matters.",
+  ctaLabel: settings.value?.availability.ctaLabel || "Start a conversation",
+  ctaHref: settings.value?.availability.ctaHref || `mailto:${email.value}`,
+}));
 
 useSeoMeta({
   description: "Get in touch — email, GitHub, LinkedIn, Whatsapp.",
@@ -11,8 +39,8 @@ useSeoMeta({
   <main class="container-px mx-auto max-w-7xl py-16 md:py-24">
     <!-- HEADER -->
     <SectionHeader
-      title="Let's build something worth shipping"
-      description="The fastest path to me is email — but I'm equally reachable via the channels below. I read everything."
+      :title="heading"
+      :description="intro"
       align="center"
     />
 
@@ -105,20 +133,18 @@ useSeoMeta({
       <h3
         class="mt-4 font-display text-3xl font-semibold text-gradient md:text-4xl"
       >
-        Open to select engineering work
+        {{ availability.headline }}
       </h3>
 
       <p class="mx-auto mt-5 max-w-xl text-muted-foreground">
-        I take on a small number of engagements each quarter — usually involving
-        backend systems, API design, or full-stack product work where craft
-        matters.
+        {{ availability.message }}
       </p>
 
       <NuxtLink
-        :href="`mailto:${profile.email}`"
+        :href="availability.ctaHref"
         class="mt-8 inline-flex items-center gap-2 rounded-full bg-linear-to-br from-gold to-gold-soft px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-105"
       >
-        Start a conversation
+        {{ availability.ctaLabel }}
       </NuxtLink>
     </div>
   </main>

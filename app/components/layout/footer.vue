@@ -1,5 +1,41 @@
 <script setup lang="ts">
-import { profile, contact, navs } from "~/constants";
+import {
+  profile as fallbackProfile,
+  contact as fallbackContact,
+  navs as fallbackNavs,
+} from "~/constants";
+
+const { data: settings } = usePublicSettings();
+
+const profile = computed(() => ({
+  name: settings.value?.profile.fullName || fallbackProfile.name,
+}));
+
+const navs = computed(() =>
+  settings.value?.footer.navigation.length
+    ? settings.value.footer.navigation.map((item) => ({ label: item.label, to: item.href }))
+    : fallbackNavs,
+);
+
+const contact = computed(() =>
+  settings.value?.footer.showSocialLinks === false
+    ? []
+    : (settings.value?.contact.links ?? fallbackContact).map((link) => ({
+        label: link.label,
+        url: link.url,
+        value: link.value,
+      })),
+);
+
+const description = computed(
+  () =>
+    settings.value?.footer.description ||
+    "Building polished, fast, and resilient web platforms with a focus on backend engineering.",
+);
+
+const copyright = computed(
+  () => settings.value?.footer.copyright || `© ${new Date().getFullYear()} ${profile.value.name}.`,
+);
 </script>
 
 <template>
@@ -11,8 +47,7 @@ import { profile, contact, navs } from "~/constants";
             {{ profile.name }}
           </div>
           <p class="mt-3 max-w-sm text-sm text-muted-foreground">
-            Building polished, fast, and resilient web platforms with a focus on
-            backend engineering.
+            {{ description }}
           </p>
         </div>
 
@@ -59,7 +94,7 @@ import { profile, contact, navs } from "~/constants";
       <div
         class="mt-16 flex flex-col items-start justify-between gap-4 border-t border-glass-border pt-8 text-xs text-muted-foreground sm:flex-row sm:items-center"
       >
-        <span> © {{ new Date().getFullYear() }} {{ profile.name }}. </span>
+        <span>{{ copyright }}</span>
         <span class="font-mono">v2.0</span>
       </div>
     </div>

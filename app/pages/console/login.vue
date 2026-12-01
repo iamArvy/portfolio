@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { useForm } from 'vee-validate';
 import { toTypedSchema } from '@vee-validate/zod';
-import { z } from 'zod'
+import { loginSchema } from '~~/shared/schemas/auth'
 
 definePageMeta({
   layout: false,
+  middleware: 'console-guest',
 })
 
 const route = useRoute()
@@ -64,17 +65,13 @@ onMounted(async () => {
 })
 
 
-const schema = z.object({
-  password: z.string().min(1, 'Password is required')
-})
-
 const {
   handleSubmit,
   isSubmitting,
   meta,
   defineField
 } = useForm({
-  validationSchema: toTypedSchema(schema),
+  validationSchema: toTypedSchema(loginSchema),
 });
 
 const password = defineField("password")
@@ -95,7 +92,7 @@ const onSubmit = handleSubmit(
       await navigateTo(redirectTo.value, { replace: true })
       // await router.push('/console');
     } catch (e) {
-      error.value = handleError(error)
+      error.value = handleError(e)
     }
   },
 );

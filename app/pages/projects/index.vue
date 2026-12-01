@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 
-const { data: projects } = await useAsyncData("projects", () =>
-  queryCollection("projects").order("rating", "DESC").all(),
-);
+const { data: projects } = await usePublicProjects();
 
 const allTypes = computed(() => {
   if (!projects.value) return [];

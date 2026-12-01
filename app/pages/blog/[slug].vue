@@ -1,9 +1,7 @@
 <script setup lang="ts">
 const route = useRoute();
 
-const { data: post } = await useAsyncData(`blogs-${route.params.slug}`, () => {
-  return queryCollection("blogs").where("slug", "=", route.params.slug).first();
-});
+const { data: post } = await usePublicPost(() => route.params.slug as string);
 
 if (!post.value) {
   throw createError({
@@ -19,9 +17,13 @@ if (!post.value) {
 //     year: "numeric",
 //   });
 
-const { cover, description } = post.value;
+const { cover } = post.value;
+const title = post.value.seoTitle || post.value.title;
+const description = post.value.seoDescription || post.value.excerpt;
 
 useSeoMeta({
+  title,
+  ogTitle: title,
   description,
   ogDescription: description,
   ogImage: cover,
@@ -88,7 +90,7 @@ useSeoMeta({
       </div>
 
       <div class="container-px mx-auto mt-16 max-w-3xl prose-portfolio">
-        <ContentRenderer :value="post" />
+        <MDC :value="post.content" tag="div" />
       </div>
 
       <div class="container-px mx-auto mt-24 max-w-3xl">

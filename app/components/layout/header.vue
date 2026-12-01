@@ -3,6 +3,9 @@ import { ref, onMounted, onBeforeUnmount, watch } from "vue";
 import { useRoute } from "#imports";
 import { navs, profile } from "~/constants";
 
+const { data: settings } = usePublicSettings();
+const resumeUrl = computed(() => settings.value?.profile.resumeUrl || profile.resume);
+
 const route = useRoute();
 
 const scrolled = ref(false);
@@ -70,7 +73,7 @@ watch(
 
         <!-- RESUME -->
         <NuxtLink
-          :href="profile.resume"
+          :href="resumeUrl"
           target="_blank"
           class="hidden md:inline-flex items-center gap-2 rounded-full bg-linear-to-br from-gold to-gold-soft px-4 py-1.5 text-sm font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-105"
         >
@@ -104,7 +107,7 @@ watch(
           </NuxtLink>
 
           <NuxtLink
-            :href="profile.resume"
+            :href="resumeUrl"
             target="_blank"
             class="mt-2 inline-flex items-center justify-center gap-2 rounded-2xl bg-linear-to-br from-gold to-gold-soft px-4 py-3 text-sm font-semibold text-primary-foreground"
           >
