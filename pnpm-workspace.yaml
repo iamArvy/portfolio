@@ -5,7 +5,6 @@ allowBuilds:
   vue-demi: true
 onlyBuiltDependencies:
   - '@parcel/watcher'
-  - better-sqlite3
   - esbuild
   - sharp
   - vue-demi
