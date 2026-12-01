@@ -5,13 +5,11 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: [
     "@nuxt/icon",
-    "@nuxt/content",
     "shadcn-nuxt",
     "@nuxt/image",
     "@nuxtjs/seo",
     "@vueuse/motion/nuxt",
     "nuxt-gtag",
-    "nuxt-studio",
     "@nuxthub/core",
     "nuxt-auth-utils",
   ],
@@ -31,32 +29,6 @@ export default defineNuxtConfig({
   shadcn: {
     prefix: "",
     componentDir: "./app/components/ui",
-  },
-  content: {
-    build: {
-      markdown: {
-        toc: {
-          depth: 3,
-        },
-        highlight: {
-          theme: {
-            default: "github-light",
-            dark: "github-dark",
-            sepia: "monokai",
-          },
-          langs: ["js", "ts", "html", "bash", "json"],
-        },
-      },
-    },
-  },
-  studio: {
-    route: "/admin",
-    repository: {
-      provider: "github", // 'github' or 'gitlab'
-      owner: "iamArvy",
-      repo: "portfolio",
-      branch: "main",
-    },
   },
   site: {
     url: process.env.NUXT_SITE_URL,
@@ -92,6 +64,9 @@ export default defineNuxtConfig({
         // Explicit S3 driver pointed at Cloudflare R2 (S3_* env vars).
         // Without this, NuxtHub auto-selects Vercel Blob on Vercel.
         driver: 's3',
+        accessKeyId: process.env.S3_ACCESS_KEY_ID ?? '',
+        secretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? '',
+        bucket: process.env.S3_BUCKET ?? ''
       },
     },
   },
