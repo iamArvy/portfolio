@@ -27,7 +27,7 @@ const rows = computed(() =>
 
 <template>
   <div>
-    <ConsolePageHeader eyebrow="WORKSPACE HISTORY" title="Activity" />
+    <ConsolePageHeader title="Activity" />
 
     <section class="mb-8 border-y border-border py-5">
       <ConsoleDashboardHeatmapWidget />
@@ -60,7 +60,8 @@ const rows = computed(() =>
 
         <!-- Time zone dependent, so it is rendered in the browser only -->
         <ClientOnly>
-          <time class="text-right font-mono text-[10px] text-muted-foreground">{{ formatDateTime(event.createdAt) }}</time>
+          <time class="text-right font-mono text-[10px] text-muted-foreground">{{ formatDateTime(event.createdAt)
+            }}</time>
         </ClientOnly>
       </li>
     </ol>

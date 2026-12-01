@@ -56,9 +56,9 @@ onMounted(async () => {
     //   '/api/auth/status',
     // )
 
-    // if (loggedIn) {
-    //   await navigateTo(redirectTo.value, { replace: true })
-    // }
+    if (loggedIn) {
+      await navigateTo(redirectTo.value, { replace: true })
+    }
   } catch {
     // Treat an unavailable status endpoint as unauthenticated.
   }
@@ -74,7 +74,7 @@ const {
   validationSchema: toTypedSchema(loginSchema),
 });
 
-const password = defineField("password")
+const [password, passwordProps] = defineField('password');
 
 const router = useRouter()
 const { fetch: refreshSession } = useUserSession()
@@ -121,10 +121,6 @@ const { passwordButton, toggleHidePassword } = usePasswordButton()
           <ConsoleLogoMark class="size-14 text-lg" />
         </div>
 
-        <p class="label-mono">
-          arvy console · private
-        </p>
-
         <h1 class="mt-3 font-display text-3xl font-semibold">
           <span class="text-gradient">{{ hello }},</span>
           <span class="text-gold-gradient"> Oluwaseyi</span>
@@ -147,7 +143,7 @@ const { passwordButton, toggleHidePassword } = usePasswordButton()
           <input id="password" ref="inputRef" :type="passwordButton.type" autocomplete="console-password"
             :aria-invalid="!!error" :aria-describedby="error ? 'login-error' : undefined" placeholder="••••••••••••"
             class="h-11 w-full rounded-lg border border-input bg-background/60 pl-10 pr-11 font-mono text-sm tracking-wider text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-gold/50 focus:ring-2 focus:ring-gold/20 aria-[invalid=true]:border-destructive/60"
-            v-bind="password" />
+            v-model="password" v-bind="passwordProps" />
 
           <button type="button"
             class="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
@@ -173,10 +169,6 @@ const { passwordButton, toggleHidePassword } = usePasswordButton()
           {{ isSubmitting ? 'Unlocking' : 'Unlock console' }}
         </Button>
       </form>
-
-      <p class="mt-6 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70">
-        encrypted session · auto-expires in 12h
-      </p>
     </div>
   </main>
 </template>

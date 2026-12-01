@@ -73,7 +73,7 @@ const nextProject = () => {
               class="rounded-full bg-linear-to-br from-gold to-gold-soft text-primary-foreground hover:opacity-90">
               <NuxtLink :to="`/projects/${activeProject.slug}`">
                 Open case study
-                <ArrowUpRight aria-hidden="true" />
+                <Icon name="lucide:arrow-up-right" aria-hidden="true" />
               </NuxtLink>
             </Button>
 

@@ -2,7 +2,6 @@
 import { cn } from '~/lib/utils'
 
 defineProps<{
-  eyebrow?: string
   title: string
   description?: string
   class?: string
@@ -12,8 +11,6 @@ defineProps<{
 <template>
   <header :class="cn('mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between', $props.class)">
     <div v-motion v-bind="fadeUp()" class="min-w-0">
-      <p v-if="eyebrow" class="label-mono mb-2">{{ eyebrow }}</p>
-
       <h1 class="font-display text-2xl font-semibold tracking-tight text-foreground md:text-[1.75rem]">
         {{ title }}
       </h1>

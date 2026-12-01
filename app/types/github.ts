@@ -9,7 +9,6 @@ export interface GithubProfile {
   following: number;
   location: string | null;
 }
-
 export interface GithubRepo {
   id: number;
   name: string;
@@ -25,17 +24,10 @@ export interface GithubRepo {
   fork: boolean;
   archived: boolean;
 }
-
 export interface GithubEvent {
   id: string;
   type: string;
   repo: { name: string };
   created_at: string;
-  payload: {
-    commits?: { sha: string; message: string }[];
-    ref?: string;
-    ref_type?: string;
-    action?: string;
-    size?: number;
-  };
+  payload: { commits?: { sha: string; message: string }[]; ref?: string; ref_type?: string; action?: string; size?: number };
 }

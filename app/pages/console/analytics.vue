@@ -11,7 +11,7 @@ const range = ref('Last 30 days')
 
 <template>
   <div>
-    <ConsolePageHeader eyebrow="PORTFOLIO INSIGHTS" title="Analytics">
+    <ConsolePageHeader title="Analytics">
       <template #actions>
         <ConsoleSelect v-model="range" label="Period" :options="['Last 7 days', 'Last 30 days', 'Last 90 days']" />
       </template>
